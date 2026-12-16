@@ -1,10 +1,10 @@
 # gapple
 
 プロジェクトの機能・不具合・技術的負債を、1つの YAML で管理するスキル。反映済みの項目も未反映の項目も
-`docs/gapple.yaml` に置く。
+`gapple/features.yaml` に置く。
 
 ```
-発言 ─▶ SKILL.md ─(手で編集)─▶ <repo>/docs/gapple.yaml
+発言 ─▶ SKILL.md ─(手で編集)─▶ <repo>/gapple/features.yaml
                                        │
                                        ▼
                     scripts/gapple.py(一覧・検索・検査。書き込まない)
@@ -27,6 +27,11 @@
 
 YAML はスキルの外に置く。スキルを差し替えてもデータは残る。
 
+| プロジェクト側のファイル | 役割 |
+| --- | --- |
+| `gapple/features.yaml` | データの正本。手で編集する |
+| `gapple/index.html` | YAML から生成する表示用の HTML の置き場。生成機能は未実装 |
+
 ## 必要なもの
 
 Python 3 と PyYAML(`python3 -m pip install pyyaml`)。
@@ -45,7 +50,7 @@ cp -R gapple/skills/gapple <repo>/.claude/skills/
 
 ## 確認
 
-`docs/gapple.yaml` があるリポジトリの中で実行する。
+`gapple/features.yaml` があるリポジトリの中で実行する。
 
 ```
 python3 .claude/skills/gapple/scripts/gapple.py check
